@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kuis Bujang</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#050816;--card:#0f172a;--soft:#172033;--text:#f8fafc;--muted:#94a3b8;--good:#22c55e;--bad:#ef4444;--cyan:#22d3ee;--violet:#a78bfa;--yellow:#facc15} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 20% 0%,#1d4ed833,transparent 30%),radial-gradient(circle at 90% 10%,#7c3aed33,transparent 35%),linear-gradient(180deg,#020617,var(--bg));color:var(--text);min-height:100vh;display:grid;place-items:center;padding:20px}.app{width:min(820px,100%);background:rgba(15,23,42,.9);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);border-radius:28px;box-shadow:0 25px 90px rgba(0,0,0,.5);overflow:hidden}.hero{padding:24px 26px 18px;border-bottom:1px solid rgba(255,255,255,.08)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(167,139,250,.16);color:#ddd6fe;font-weight:800;font-size:13px}.title{font-size:clamp(28px,5vw,44px);margin:12px 0 6px;line-height:1.05}.sub{margin:0;color:#cbd5e1;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:10px 12px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat b{font-size:18px}.timer.danger b{color:#f87171}.progress-wrap{height:8px;background:#1e293b;margin-top:14px;border-radius:999px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:.3s}.content{padding:28px 26px 26px}.kicker{color:var(--muted);font-size:13px;margin-bottom:8px}.question{font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.28;margin:0 0 22px}.options{display:grid;gap:12px}.option{width:100%;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:16px 18px;background:var(--soft);color:#fff;font-size:16px;text-align:left;cursor:pointer;transition:.18s}.option:hover{transform:translateY(-2px);background:#1e293b}.option.correct{background:#14532d;border-color:#4ade80}.option.wrong{background:#7f1d1d;border-color:#f87171}.option:disabled{cursor:default}.letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);font-weight:900;margin-right:9px}.feedback{min-height:58px;margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);color:#cbd5e1;line-height:1.5;display:none}.feedback.show{display:block}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.next,.restart,.start{border:none;border-radius:14px;padding:13px 18px;font-weight:900;cursor:pointer}.next,.start{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#07111d}.next{display:none}.ghost{color:var(--muted);font-size:13px}.screen{text-align:center;padding:18px 0 6px}.score-big{font-size:clamp(58px,11vw,92px);font-weight:950;margin:8px 0}.screen h2{font-size:clamp(26px,5vw,38px);margin:8px 0}.screen p{color:#cbd5e1;max-width:560px;margin:0 auto 20px;line-height:1.6}.restart{background:#fff;color:#0f172a}.hearts{letter-spacing:2px}.combo{color:#fde68a}.shake{animation:shake .28s linear}.pulse{animation:pulse .3s ease}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes pulse{50%{transform:scale(1.015)}}@media(max-width:650px){body{padding:10px}.hero,.content{padding-left:17px;padding-right:17px}.stats{grid-template-columns:repeat(2,1fr)}.option{font-size:15px;padding:14px}.actions{align-items:flex-start;flex-direction:column}.next{width:100%}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="hero">
+    <div class="row"><span class="badge">😈 KUIS KHUSUS CM</span><span class="badge">30 Soal • 3 Nyawa</span></div>
+    <h1 class="title">AYO BERFIKIR SECARA LOGIKA.</h1>
+    <p class="sub">Hanya yg ber IQ tinggi dapat Menjawab.</p>
+    <div class="stats">
+      <div class="stat"><small>Soal</small><b id="qStat">0/30</b></div>
+      <div class="stat"><small>Skor</small><b id="scoreStat">0</b></div>
+      <div class="stat"><small>Nyawa</small><b id="lifeStat" class="hearts">❤️❤️❤️</b></div>
+      <div class="stat timer" id="timerBox"><small>Waktu</small><b id="timerStat">10s</b></div>
+    </div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  </section>
+  <section class="content" id="content"></section>
+</main>
+<script>
+const quiz=[
+{q:'Kamu menyalip orang di posisi kedua. Sekarang kamu posisi berapa?',o:['Pertama','Kedua','Ketiga','Tergantung'],a:1,e:'Kamu mengambil posisi orang yang kamu salip: posisi kedua.'},
+{q:'Ada 6 apel. Kamu mengambil 2. Berapa apel yang kamu punya?',o:['2','4','6','8'],a:0,e:'Yang ditanya apel yang kamu punya, yaitu 2 yang kamu ambil.'},
+{q:'Dokter memberi 3 pil, diminum 1 setiap 30 menit. Berapa lama sampai habis?',o:['30 menit','1 jam','1,5 jam','2 jam'],a:1,e:'Pil pertama sekarang, kedua menit ke-30, ketiga menit ke-60.'},
+{q:'Ada 10 ikan di akuarium. 3 mati. Berapa ikan tetap berada di akuarium?',o:['7','3','10','0'],a:2,e:'Ikan yang mati tetap berada di dalam akuarium.'},
+{q:'Sebuah keluarga punya 6 anak laki-laki. Mereka semua punya satu saudara perempuan. Total anak?',o:['7','12','13','6'],a:0,e:'Saudara perempuan mereka bisa orang yang sama, jadi total 7.'},
+{q:'Ada dua ayah dan dua anak makan bersama, tetapi cuma 3 orang. Siapa mereka?',o:['Dua pasangan kembar','Kakek, ayah, anak','Salah hitung','Ayah, anak, teman'],a:1,e:'Ayah di tengah sekaligus anak dari kakek.'},
+{q:'Kamu menyalip orang terakhir dalam perlombaan. Kamu jadi posisi berapa?',o:['Satu tingkat di atas terakhir','Terakhir','Tidak mungkin','Pertama'],a:2,e:'Kalau dia benar-benar terakhir, kamu tidak mungkin berada di belakangnya.'},
+{q:'Mana yang lebih berat?',o:['1 kg besi','1 kg kapas','Sama','Tergantung bentuk'],a:2,e:'Keduanya sama-sama 1 kilogram.'},
+{q:'Sebelum Everest ditemukan, gunung tertinggi di dunia apa?',o:['K2','Everest','Belum ada','Kilimanjaro'],a:1,e:'Everest tetap gunung tertinggi meski belum ditemukan manusia.'},
+{q:'Sebuah mobil bergerak. Ban mana yang tidak ikut berputar?',o:['Depan kiri','Belakang kanan','Ban serep','Semua berputar'],a:2,e:'Ban serep tidak digunakan.'},
+{q:'Ada 5 lilin menyala. 2 padam, 3 tetap menyala sampai habis. Besok berapa lilin tersisa?',o:['5','3','2','0'],a:2,e:'Dua yang padam masih tersisa, tiga lainnya habis terbakar.'},
+{q:'Bulan apa yang punya 28 hari?',o:['Februari','Januari','Semua bulan','Tidak ada'],a:2,e:'Semua bulan punya setidaknya 28 hari.'},
+{q:'Ada korek api, lilin, kompor, dan lampu minyak. Apa yang dinyalakan dulu?',o:['Lilin','Kompor','Lampu minyak','Korek api'],a:3,e:'Kamu perlu menyalakan korek api terlebih dahulu.'},
+{q:'Sopir berjalan melawan arah di jalan satu arah. Polisi melihat tapi tidak menilang. Kenapa?',o:['Polisi lengah','Dia sedang berjalan kaki','Jalannya kosong','Dia polisi juga'],a:1,e:'Yang disebut sopirnya sedang berjalan, bukan mengemudi.'},
+{q:'Kalau hari ini Jumat, 10 hari lagi hari apa?',o:['Minggu','Senin','Selasa','Rabu'],a:1,e:'10 hari = 7 + 3 hari. Jumat + 3 = Senin.'},
+{q:'Ada 5 orang. Masing-masing berjabat tangan satu kali dengan setiap orang lain. Total jabat tangan?',o:['5','10','15','20'],a:1,e:'Rumus pasangan: 5×4÷2 = 10.'},
+{q:'Satu jam menunjukkan tepat pukul 3. Sudut terkecil antara jarum jam dan menit?',o:['45°','60°','90°','120°'],a:2,e:'Jarum menit di 12 dan jarum jam di 3: 90°.'},
+{q:'Ada 2 koin total Rp1.500. Salah satunya bukan Rp500. Koinnya apa?',o:['Rp1.000 + Rp500','Rp750 + Rp750','Rp1.500 + Rp0','Tidak mungkin'],a:0,e:'Salah satunya memang bukan Rp500: koin Rp1.000. Yang satunya boleh Rp500.'},
+{q:'Seorang pria kehujanan tanpa payung dan topi, tetapi rambutnya tidak basah. Kenapa?',o:['Lari cepat','Hujannya kecil','Dia botak','Berteduh'],a:2,e:'Tidak ada rambut yang bisa basah.'},
+{q:'Sebuah kapal punya tangga di sisinya. Air laut naik 40 cm. Berapa anak tangga tambahan terendam?',o:['0','1','2','Tergantung tangga'],a:0,e:'Kapal ikut naik bersama permukaan air.'},
+{q:'Kalau 5 mesin membuat 5 barang dalam 5 menit, 100 mesin membuat 100 barang dalam berapa menit?',o:['5','20','100','500'],a:0,e:'Setiap mesin membuat 1 barang dalam 5 menit.'},
+{q:'Ada 12 telur. 4 pecah, lalu 4 itu digoreng dan dimakan. Berapa telur utuh tersisa?',o:['4','8','0','12'],a:1,e:'Empat telur yang sama pecah, digoreng, lalu dimakan. Masih ada 8 telur utuh.'},
+{q:'Ayah Andi punya 5 anak: Nana, Nini, Nunu, Nene, dan ...?',o:['Nono','Andi','Nana lagi','Tidak diketahui'],a:1,e:'Kalimat awal sudah menyebut “Ayah Andi”.'},
+{q:'Pesawat jatuh di perbatasan dua negara. Korban yang selamat dikubur di mana?',o:['Negara A','Negara B','Di perbatasan','Tidak dikubur'],a:3,e:'Korban yang selamat tidak dikubur.'},
+{q:'Berapa kali kamu bisa mengurangi 10 dari 100?',o:['1 kali','5 kali','10 kali','Tak terbatas'],a:0,e:'Setelah sekali, kamu tidak lagi mengurangi 10 dari 100, melainkan dari 90.'},
+{q:'Ada 3 kaus kaki hitam dan 3 putih di tempat gelap. Minimal ambil berapa agar pasti ada 2 warna sama?',o:['2','3','4','5'],a:1,e:'Dengan 3 kaus kaki dan hanya 2 warna, pasti ada minimal dua yang warnanya sama.'},
+{q:'Satu ruangan berisi 10 orang. 2 keluar, lalu 3 masuk. Sekarang berapa orang di ruangan?',o:['9','10','11','15'],a:2,e:'10 - 2 + 3 = 11.'},
+{q:'Apa yang selalu bertambah tetapi tidak pernah berkurang?',o:['Uang','Umur','Tinggi badan','Berat badan'],a:1,e:'Dalam konteks umur manusia, umur terus bertambah seiring waktu.'},
+{q:'Kamu punya satu batang korek dan masuk kamar gelap yang berisi lilin dan lampu minyak. Apa yang pertama dinyalakan?',o:['Lilin','Lampu minyak','Korek','Sakelar'],a:2,e:'Korek harus dinyalakan terlebih dahulu.'},
+{q:'Seorang pria melihat foto dan berkata: “Ayah orang di foto ini adalah anak ayah saya.” Ia tidak punya saudara. Siapa orang di foto?',o:['Ayahnya','Anaknya','Dirinya sendiri','Pamannya'],a:1,e:'“Anak ayah saya” adalah dirinya sendiri, berarti orang di foto adalah anaknya.'}
+];
+let index=0,score=0,lives=3,streak=0,timeLeft=10,timer=null,locked=false;
+const content=document.getElementById('content'),app=document.getElementById('app');
+const qStat=document.getElementById('qStat'),scoreStat=document.getElementById('scoreStat'),lifeStat=document.getElementById('lifeStat'),timerStat=document.getElementById('timerStat'),timerBox=document.getElementById('timerBox'),progress=document.getElementById('progress');
+function beep(freq=600,dur=.08){try{const A=window.AudioContext||window.webkitAudioContext;const c=new A();const o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.start();o.stop(c.currentTime+dur)}catch(e){}}
+function updateStats(){qStat.textContent=`${Math.min(index+1,quiz.length)}/${quiz.length}`;scoreStat.textContent=score;lifeStat.textContent='❤️'.repeat(Math.max(lives,0))+'🖤'.repeat(Math.max(0,3-lives));timerStat.textContent=timeLeft+'s';timerBox.classList.toggle('danger',timeLeft<=3);progress.style.width=(index/quiz.length*100)+'%'}
+function startTimer(){clearInterval(timer);timeLeft=10;updateStats();timer=setInterval(()=>{timeLeft--;updateStats();if(timeLeft<=0){clearInterval(timer);timeoutAnswer()}},1000)}
+function render(){locked=false;const item=quiz[index];updateStats();content.innerHTML=`<div class="kicker">Pertanyaan ${index+1} • <span class="combo">🔥 Streak ${streak}</span></div><h2 class="question">${item.q}</h2><div class="options">${item.o.map((x,i)=>`<button class="option" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span>${x}</button>`).join('')}</div><div class="feedback" id="feedback"></div><div class="actions"><span class="ghost">Jawab sebelum waktu habis.</span><button class="next" id="next">${index===quiz.length-1?'Lihat Hasil':'Lanjut'} →</button></div>`;document.querySelectorAll('.option').forEach(b=>b.onclick=choose);startTimer()}
+function reveal(chosen,msgType){const item=quiz[index];document.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct')});if(chosen!==null&&chosen!==item.a)document.querySelector(`.option[data-i="${chosen}"]`).classList.add('wrong');const f=document.getElementById('feedback');f.classList.add('show');if(msgType==='correct')f.innerHTML=`✅ <b>Benar!</b> ${item.e}`;else if(msgType==='timeout')f.innerHTML=`⏰ <b>Waktu habis!</b> ${item.e}`;else f.innerHTML=`❌ <b>Kena jebakan.</b> ${item.e}`;const n=document.getElementById('next');n.style.display='inline-block';n.onclick=next}
+function choose(e){if(locked)return;locked=true;clearInterval(timer);const c=Number(e.currentTarget.dataset.i),item=quiz[index];if(c===item.a){streak++;const bonus=Math.max(0,timeLeft)*5;score+=100+bonus+(streak>=3?25:0);beep(760,.08);app.classList.add('pulse');setTimeout(()=>app.classList.remove('pulse'),320);reveal(c,'correct')}else{lives--;streak=0;beep(180,.13);app.classList.add('shake');setTimeout(()=>app.classList.remove('shake'),300);reveal(c,'wrong')}updateStats()}
+function timeoutAnswer(){if(locked)return;locked=true;lives--;streak=0;beep(150,.16);reveal(null,'timeout');updateStats()}
+function next(){if(lives<=0)return finish('Nyawamu habis 😵');index++;if(index>=quiz.length)finish('Kuis selesai!');else render()}
+function finish(title){clearInterval(timer);progress.style.width='100%';const answered=index+(locked?1:0);const max=Math.max(1,answered);const rank=score>=3500?'🧠 Master Anti-Jebakan':score>=2500?'😎 Sulit Ditipu':score>=1400?'😏 Lumayan Waspada':'😂 Masih Gampang Kena';content.innerHTML=`<div class="screen"><span class="badge">HASIL V2</span><div class="score-big">${score}</div><h2>${title}</h2><p><b>${rank}</b><br>Kamu bertahan sampai soal ${Math.min(index+1,quiz.length)} dari ${quiz.length}. Skor bertambah lebih besar jika kamu menjawab cepat dan menjaga streak.</p><button class="restart" onclick="restart()">🔄 Main Lagi</button></div>`;qStat.textContent=`${Math.min(index+1,quiz.length)}/${quiz.length}`;timerStat.textContent='—'}
+function restart(){index=0;score=0;lives=3;streak=0;locked=false;render()}
+content.innerHTML=`<div class="screen"><span class="badge">SIAP BOSSKU?</span><div class="score-big">😈</div><h2>30 pertanyaan. 10 detik per soal.</h2><p>Kau punya 3 nyawa. Jawaban benar memberi skor dasar + bonus waktu. Streak 3 atau lebih memberi bonus tambahan.</p><button class="start" onclick="render()">Gass Kuis</button></div>`;qStat.textContent='0/30';scoreStat.textContent='0';lifeStat.textContent='❤️❤️❤️';timerStat.textContent='10s';
+</script>
+</body>
+</html>
